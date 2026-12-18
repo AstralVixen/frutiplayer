@@ -1,0 +1,10 @@
+# Build outputs
+bin/
+obj/
+dist/
+
+# macOS & IDE clutter
+.DS_Store
+.vs/
+.idea/
+*.user

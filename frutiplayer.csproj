@@ -1,0 +1,37 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets/icon.ico</ApplicationIcon>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <PackageId>frutiplayer</PackageId>
+    <Version>1.0.0</Version>
+    <Description>Cross-platform lossless audio player</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Assets/**" />
+    <None Include="runtimes\**\native\*" CopyToOutputDirectory="PreserveNewest" LinkBase="runtimes" />
+    <None Update="libbass.so" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="bass.dll" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="libbass.dylib" CopyToOutputDirectory="PreserveNewest" />
+
+    <None Include="bassflac.dll" CopyToOutputDirectory="PreserveNewest" Condition="Exists('bassflac.dll')" />
+    <None Include="libbassflac.dylib" CopyToOutputDirectory="PreserveNewest" Condition="Exists('libbassflac.dylib')" />
+    <None Include="libbassflac.so" CopyToOutputDirectory="PreserveNewest" Condition="Exists('libbassflac.so')" />
+
+    <PackageReference Include="Avalonia" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Themes.Fluent2" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.2" />
+    <PackageReference Include="AvaloniaUI.DiagnosticsSupport" Version="2.2.3">
+      <IncludeAssets Condition="'$(Configuration)' != 'Debug'">None</IncludeAssets>
+      <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="ManagedBass" Version="4.0.2" />
+    <PackageReference Include="TagLibSharp" Version="2.3.0" />
+    <PackageReference Include="Xabe.FFmpeg.Downloader" Version="6.1.1" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,516 @@
+    <Window xmlns="https://github.com/avaloniaui"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            x:Class="frutiplayer.MainWindow"
+            Title="FrutiPlayer"
+            Icon="/Assets/icon.ico"
+            Width="920" Height="560"
+            MinWidth="750" MinHeight="450"
+            TransparencyLevelHint="AcrylicBlur"
+            Background="Transparent">
+
+    <Window.Styles>
+        <Style Selector="ScrollBar:vertical">
+            <Setter Property="Width" Value="12"/>
+            <Setter Property="Margin" Value="2"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Background="#44051525" CornerRadius="6">
+                        <Track Name="PART_Track"
+                               Orientation="Vertical"
+                               IsDirectionReversed="True"
+                               Minimum="{TemplateBinding Minimum}"
+                               Maximum="{TemplateBinding Maximum}"
+                               Value="{TemplateBinding Value, Mode=TwoWay}"
+                               ViewportSize="{TemplateBinding ViewportSize}">
+                            <Track.Thumb>
+                                <Thumb Classes="aero-scroll-thumb"/>
+                            </Track.Thumb>
+                        </Track>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+
+        <Style Selector="Thumb.aero-scroll-thumb">
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#CCFFFFFF"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{TemplateBinding CornerRadius}"/>
+                </ControlTemplate>
+            </Setter>
+            <Setter Property="Background">
+                <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,0%">
+                    <GradientStop Offset="0.0" Color="#FFB8FF9E"/>
+                    <GradientStop Offset="0.48" Color="#FF39D353"/>
+                    <GradientStop Offset="0.52" Color="#FF1EA838"/>
+                    <GradientStop Offset="1.0" Color="#FF6EFF87"/>
+                </LinearGradientBrush>
+            </Setter>
+        </Style>
+
+        <Style Selector="Thumb.aero-scroll-thumb:pointerover, Thumb.aero-scroll-thumb:pressed">
+            <Setter Property="Background">
+                <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,0%">
+                    <GradientStop Offset="0.0" Color="#FFD6FFC7"/>
+                    <GradientStop Offset="0.48" Color="#FF52E86B"/>
+                    <GradientStop Offset="0.52" Color="#FF2BC447"/>
+                    <GradientStop Offset="1.0" Color="#FF94FFA8"/>
+                </LinearGradientBrush>
+            </Setter>
+        </Style>
+
+            <Style Selector="Button.aero-play">
+                <Setter Property="Width" Value="46"/>
+                <Setter Property="Height" Value="46"/>
+                <Setter Property="CornerRadius" Value="23"/>
+                <Setter Property="BorderThickness" Value="1.5"/>
+                <Setter Property="BorderBrush" Value="#CCFFFFFF"/>
+                <Setter Property="Padding" Value="0"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="Background">
+                    <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                        <GradientStop Offset="0.0" Color="#FF7CE0FF"/>
+                        <GradientStop Offset="0.48" Color="#FF1E88E5"/>
+                        <GradientStop Offset="0.52" Color="#FF0D63C9"/>
+                        <GradientStop Offset="1.0" Color="#FF38B6FF"/>
+                    </LinearGradientBrush>
+                </Setter>
+            </Style>
+
+            <Style Selector="Button.aero-play:pointerover /template/ ContentPresenter">
+                <Setter Property="Background">
+                    <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                        <GradientStop Offset="0.0" Color="#FFA6ECFF"/>
+                        <GradientStop Offset="0.48" Color="#FF2997F5"/>
+                        <GradientStop Offset="0.52" Color="#FF1574E0"/>
+                        <GradientStop Offset="1.0" Color="#FF5CC6FF"/>
+                    </LinearGradientBrush>
+                </Setter>
+            </Style>
+
+            <Style Selector="Button.aero-mini">
+            <Setter Property="Width" Value="34"/>
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="CornerRadius" Value="17"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#99FFFFFF"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Background">
+                <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                    <GradientStop Offset="0.0" Color="#77FFFFFF"/>
+                    <GradientStop Offset="0.48" Color="#33223344"/>
+                    <GradientStop Offset="0.52" Color="#55111A24"/>
+                    <GradientStop Offset="1.0" Color="#4488D8FF"/>
+                </LinearGradientBrush>
+            </Setter>
+        </Style>
+
+        <Style Selector="Button.aero-mini:pointerover /template/ ContentPresenter">
+            <Setter Property="Background">
+                <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                    <GradientStop Offset="0.0" Color="#AAFFFFFF"/>
+                    <GradientStop Offset="0.48" Color="#6638B6FF"/>
+                    <GradientStop Offset="0.52" Color="#881E88E5"/>
+                    <GradientStop Offset="1.0" Color="#887CE0FF"/>
+                </LinearGradientBrush>
+            </Setter>
+        </Style>
+
+            <Style Selector="Button.aero-glass-btn">
+                <Setter Property="CornerRadius" Value="6"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="BorderBrush" Value="#88FFFFFF"/>
+                <Setter Property="Foreground" Value="White"/>
+                <Setter Property="FontSize" Value="12"/>
+                <Setter Property="Padding" Value="10,6"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="Background">
+                    <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                        <GradientStop Offset="0.0" Color="#66FFFFFF"/>
+                        <GradientStop Offset="0.5" Color="#22FFFFFF"/>
+                        <GradientStop Offset="1.0" Color="#44A0E0FF"/>
+                    </LinearGradientBrush>
+                </Setter>
+            </Style>
+
+            <Style Selector="Button.aero-glass-btn:pointerover /template/ ContentPresenter">
+                <Setter Property="Background">
+                    <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                        <GradientStop Offset="0.0" Color="#99FFFFFF"/>
+                        <GradientStop Offset="0.5" Color="#4488D8FF"/>
+                        <GradientStop Offset="1.0" Color="#7738B6FF"/>
+                    </LinearGradientBrush>
+                </Setter>
+            </Style>
+
+            <Style Selector="TextBox.aero-input">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="CaretBrush" Value="#FF7CE0FF"/>
+            <Setter Property="SelectionBrush" Value="#8800B4FF"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Padding" Value="9,6"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#88FFFFFF"/>
+            <Setter Property="CornerRadius" Value="6,0,0,6"/>
+            <Setter Property="Background">
+                <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                    <GradientStop Offset="0.0" Color="#8804121E"/>
+                    <GradientStop Offset="0.5" Color="#660A263D"/>
+                    <GradientStop Offset="1.0" Color="#7712486B"/>
+                </LinearGradientBrush>
+            </Setter>
+        </Style>
+
+        <Style Selector="TextBox.aero-input:pointerover /template/ Border#PART_BorderElement, TextBox.aero-input:focus /template/ Border#PART_BorderElement">
+            <Setter Property="BorderBrush" Value="#FF7CE0FF"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="Background">
+                <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                    <GradientStop Offset="0.0" Color="#AA061A2B"/>
+                    <GradientStop Offset="0.5" Color="#880E3554"/>
+                    <GradientStop Offset="1.0" Color="#99195D8A"/>
+                </LinearGradientBrush>
+            </Setter>
+        </Style>
+
+        <Style Selector="TextBox.aero-input:pointerover, TextBox.aero-input:focus">
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+
+        <Style Selector="TextBox.aero-input">
+            <Style.Resources>
+                <SolidColorBrush x:Key="TextControlPlaceholderForeground" Color="#CCB8F2FF"/>
+                <SolidColorBrush x:Key="TextControlPlaceholderForegroundPointerOver" Color="#EEFFFFFF"/>
+                <SolidColorBrush x:Key="TextControlPlaceholderForegroundFocused" Color="#99B8F2FF"/>
+            </Style.Resources>
+        </Style>
+
+            <Style Selector="Slider.aero-slider /template/ RepeatButton#PART_DecreaseButton">
+                <Setter Property="Height" Value="8"/>
+                <Setter Property="CornerRadius" Value="4,0,0,4"/>
+                <Setter Property="Background">
+                    <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                        <GradientStop Offset="0.0" Color="#FFFFF08A"/>
+                        <GradientStop Offset="0.5" Color="#FFFFC800"/>
+                        <GradientStop Offset="1.0" Color="#FFE69D00"/>
+                    </LinearGradientBrush>
+                </Setter>
+            </Style>
+
+            <Style Selector="Slider.aero-slider /template/ RepeatButton#PART_IncreaseButton">
+                <Setter Property="Height" Value="8"/>
+                <Setter Property="CornerRadius" Value="0,4,4,0"/>
+                <Setter Property="Background" Value="#55222222"/>
+            </Style>
+
+            <Style Selector="Slider.aero-slider /template/ Thumb">
+                <Setter Property="Width" Value="10"/>
+                <Setter Property="Height" Value="14"/>
+                <Setter Property="CornerRadius" Value="3"/>
+                <Setter Property="Background" Value="#FFFFFFFF"/>
+                <Setter Property="BorderBrush" Value="#AA000000"/>
+                <Setter Property="BorderThickness" Value="1"/>
+            </Style>
+
+        <Style Selector="Slider.aero-volume /template/ RepeatButton#PART_DecreaseButton">
+            <Setter Property="Height" Value="6"/>
+            <Setter Property="CornerRadius" Value="3,0,0,3"/>
+            <Setter Property="Background">
+                <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                    <GradientStop Offset="0.0" Color="#FFB8F2FF"/>
+                    <GradientStop Offset="0.5" Color="#FF00B4FF"/>
+                    <GradientStop Offset="1.0" Color="#FF0077CC"/>
+                </LinearGradientBrush>
+            </Setter>
+        </Style>
+
+        <Style Selector="Slider.aero-volume /template/ RepeatButton#PART_IncreaseButton">
+            <Setter Property="Height" Value="6"/>
+            <Setter Property="CornerRadius" Value="0,3,3,0"/>
+            <Setter Property="Background" Value="#55222222"/>
+        </Style>
+
+        <Style Selector="Slider.aero-volume /template/ Thumb">
+            <Setter Property="Width" Value="12"/>
+            <Setter Property="Height" Value="12"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Background" Value="#FFFFFFFF"/>
+            <Setter Property="BorderBrush" Value="#AA005599"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+
+
+            <Style Selector="ListBoxItem">
+                <Setter Property="Foreground" Value="#EEFFFFFF"/>
+                <Setter Property="Padding" Value="10,7"/>
+                <Setter Property="CornerRadius" Value="5"/>
+                <Setter Property="Margin" Value="2,1"/>
+            </Style>
+
+            <Style Selector="ListBoxItem:selected /template/ ContentPresenter">
+                <Setter Property="Background">
+                    <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                        <GradientStop Offset="0.0" Color="#AA7CE0FF"/>
+                        <GradientStop Offset="0.5" Color="#AA1E88E5"/>
+                        <GradientStop Offset="1.0" Color="#AA0D63C9"/>
+                    </LinearGradientBrush>
+                </Setter>
+                <Setter Property="Foreground" Value="White"/>
+            </Style>
+        </Window.Styles>
+
+        <Border CornerRadius="12"
+                BorderBrush="#CCFFFFFF"
+                BorderThickness="2"
+                Margin="8"
+                BoxShadow="0 6 20 0 #77000000">
+            
+            <Grid RowDefinitions="*, 68">
+                <Grid Grid.Row="0" ColumnDefinitions="290, *">
+                    <Grid.Background>
+                        <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                            <GradientStop Offset="0.0" Color="#CC123856"/>
+                            <GradientStop Offset="0.5" Color="#CC0E4D6E"/>
+                            <GradientStop Offset="1.0" Color="#CC1B6B7A"/>
+                        </LinearGradientBrush>
+                    </Grid.Background>
+
+                    <Border Grid.Column="0"
+                            Background="#55081928"
+                            BorderBrush="#66FFFFFF"
+                            BorderThickness="0,0,1.5,0"
+                            CornerRadius="10,0,0,0"
+                            Padding="10">
+                        <Grid RowDefinitions="Auto, Auto, Auto *">
+                            <TextBlock Grid.Row="0"
+                                    Text="MUSIC LIBRARY"
+                                    FontSize="11"
+                                    FontWeight="Bold"
+                                    Foreground="#AAFFFFFF"
+                                    Margin="4,0,0,8"/>
+
+                            <Grid Grid.Row="1" ColumnDefinitions="*, *" Margin="0,0,0,10">
+                                <Button x:Name="SelectFolderButton"
+                                        Grid.Column="0"
+                                        Classes="aero-glass-btn"
+                                        Content="Folder"
+                                        HorizontalAlignment="Stretch"
+                                        HorizontalContentAlignment="Center"
+                                        Margin="0,0,4,0"/>
+                                <Button x:Name="ScanAllMusicButton"
+                                        Grid.Column="1"
+                                        Classes="aero-glass-btn"
+                                        Content="All PC Audio"
+                                        HorizontalAlignment="Stretch"
+                                        HorizontalContentAlignment="Center"
+                                        Margin="4,0,0,0"/>
+                            </Grid>
+
+                            <Grid Grid.Row="2" ColumnDefinitions="*, Auto" Margin="0,0,0,10">
+                            <TextBox x:Name="UrlInputBox"
+                                     Classes="aero-input"
+                                     Grid.Column="0"
+                                     Watermark="Paste audio URL..."
+                                     FontSize="12"
+                                     Background="#44000000"
+                                     Foreground="White"
+                                     BorderBrush="#66FFFFFF"
+                                     CornerRadius="6,0,0,6"
+                                     Padding="8,5"/>
+                            <Button x:Name="DownloadUrlButton"
+                                    Grid.Column="1"
+                                    Classes="aero-glass-btn"
+                                    Content="⬇"
+                                    ToolTip.Tip="Download MP3 with Cover Art"
+                                    CornerRadius="0,6,6,0"
+                                    Padding="10,5"/>
+                        </Grid>
+
+                            <ListBox x:Name="PlaylistBox"
+                                    Grid.Row="3"
+                                    Background="#33000000"
+                                    BorderBrush="#44FFFFFF"
+                                    BorderThickness="1"
+                                    CornerRadius="8"/>
+                        </Grid>
+                    </Border>
+
+                    <Grid Grid.Column="1" Margin="30" VerticalAlignment="Center">
+                        <Grid ColumnDefinitions="230, *">
+                            <Border Grid.Column="0"
+                                    Width="220" Height="220"
+                                    CornerRadius="14"
+                                    BorderBrush="#CCFFFFFF"
+                                    BorderThickness="2"
+                                    BoxShadow="0 8 24 0 #88000000"
+                                    ClipToBounds="True">
+                                <Border.Background>
+                                    <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                                        <GradientStop Offset="0.0" Color="#FF38B6FF"/>
+                                        <GradientStop Offset="1.0" Color="#FF0A3D62"/>
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                                <Grid>
+                                    <TextBlock Text="♪"
+                                            FontSize="72"
+                                            Foreground="#88FFFFFF"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center"/>
+                                    <Image x:Name="CoverImage"
+                                        Stretch="UniformToFill"/>
+                                </Grid>
+                            </Border>
+                            <StackPanel Grid.Column="1"
+                                        Margin="24,0,0,0"
+                                        VerticalAlignment="Center"
+                                        Spacing="10">
+                                <TextBlock x:Name="SongNameText"
+                                        Text="Select a song"
+                                        FontSize="24"
+                                        FontWeight="Bold"
+                                        Foreground="White"
+                                        TextWrapping="Wrap"/>
+
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <TextBlock Text="Album:" FontSize="14" FontWeight="Bold" Foreground="#AAFFFFFF"/>
+                                    <TextBlock x:Name="SongAlbumText" Text="-" FontSize="14" Foreground="White"/>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <TextBlock Text="Time:" FontSize="14" FontWeight="Bold" Foreground="#AAFFFFFF"/>
+                                    <TextBlock x:Name="SongDurationText" Text="0:00" FontSize="14" Foreground="White"/>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <TextBlock Text="Type:" FontSize="14" FontWeight="Bold" Foreground="#AAFFFFFF"/>
+                                    <TextBlock x:Name="SongTypeText" Text="-" FontSize="14" Foreground="White"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Grid>
+                    </Grid>
+                </Grid>
+
+                <Border Grid.Row="1"
+                        CornerRadius="0,0,10,10"
+                        BorderBrush="#99FFFFFF"
+                        BorderThickness="0,1.5,0,0">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,0%">
+                            <GradientStop Offset="0.0" Color="#CC8A857C"/>
+                            <GradientStop Offset="0.45" Color="#CC4F5254"/>
+                            <GradientStop Offset="0.65" Color="#CC2E3033"/>
+                            <GradientStop Offset="1.0" Color="#CC6D7882"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+
+                    <Grid ColumnDefinitions="Auto, *, Auto" Margin="16,0">
+                        <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                        <Button x:Name="PrevButton" Classes="aero-mini" ToolTip.Tip="Previous">
+                            <Path Data="M 0,1 L 2.5,1 L 2.5,11 L 0,11 Z M 11,1 L 3.5,6 L 11,11 Z"
+                                  Fill="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Button>
+
+                        <Button x:Name="PlayPauseButton" Classes="aero-play">
+                            <Path x:Name="PlayIcon"
+                                  Data="M 0,0 L 14,8.5 L 0,17 Z"
+                                  Fill="White"
+                                  Margin="3,0,0,0"
+                                  HorizontalAlignment="Center"
+                                  VerticalAlignment="Center"/>
+                        </Button>
+
+                        <Button x:Name="NextButton" Classes="aero-mini" ToolTip.Tip="Next">
+                            <Path Data="M 0,1 L 7.5,6 L 0,11 Z M 8.5,1 L 11,1 L 11,11 L 8.5,11 Z"
+                                  Fill="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Button>
+
+                        <!-- 3-State Mode Button: Repeat All -> Repeat One -> Shuffle -->
+                        <Button x:Name="ModeButton" Classes="aero-mini" Margin="4,0,0,0" ToolTip.Tip="Mode: Repeat All">
+                            <Grid Width="18" Height="16" HorizontalAlignment="Center" VerticalAlignment="Center">
+                              <Path x:Name="RepeatIcon"
+                                      Data="M 3,4 L 13,4 L 13,1.5 L 17,5 L 13,8.5 L 13,6 L 5,6 L 5,8 L 3,8 Z M 15,12 L 5,12 L 5,14.5 L 1,11 L 5,7.5 L 5,10 L 13,10 L 13,8 L 15,8 Z"
+                                      Fill="#FF7CE0FF"/>
+                                <TextBlock x:Name="RepeatOneBadge"
+                                           Text="1"
+                                           FontSize="8"
+                                           FontWeight="Black"
+                                           Foreground="White"
+                                           IsVisible="False"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"
+                                           Margin="0,-1,0,0"/>
+                                <Path x:Name="ShuffleIcon"
+                                      IsVisible="False"
+                                      Data="M 1,3 L 5,3 L 12,12 L 14,12 L 14,10 L 18,13 L 14,16 L 14,14 L 11,14 L 4,5 L 1,5 Z M 1,12 L 4,12 L 7,8.5 L 8.3,10 L 5,14 L 1,14 Z M 11,3 L 14,3 L 14,1 L 18,4 L 14,7 L 14,5 L 12,5 L 10.2,7.3 L 8.9,5.8 Z"
+                                      Fill="#FF6EFF87"/>
+                            </Grid>
+                        </Button>
+                    </StackPanel>
+
+                        <Grid Grid.Column="1" RowDefinitions="*, Auto" Margin="16,4">
+                        <UniformGrid x:Name="VisualizerGrid"
+                                     Grid.Row="0"
+                                     Rows="1"
+                                     Columns="28"
+                                     VerticalAlignment="Bottom"
+                                     Height="22"
+                                     Margin="2,0,2,2"
+                                     IsHitTestVisible="False"/>
+
+                        <Slider x:Name="ProgressSlider"
+                                Grid.Row="1"
+                                Classes="aero-slider"
+                                Minimum="0"
+                                Maximum="100"
+                                Value="0"
+                                VerticalAlignment="Center"/>
+                    </Grid>
+
+                        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                        <TextBlock x:Name="TimeText"
+                                   Text="0:00 / 0:00"
+                                   Foreground="White"
+                                   FontSize="14"
+                                   FontWeight="Bold"
+                                   VerticalAlignment="Center">
+                            <TextBlock.Effect>
+                                <DropShadowEffect Color="Black" BlurRadius="3" OffsetX="1" OffsetY="1" Opacity="0.9"/>
+                            </TextBlock.Effect>
+                        </TextBlock>
+
+                        <Button x:Name="MuteButton" Classes="aero-mini" Width="30" Height="30" CornerRadius="15" ToolTip.Tip="Mute">
+                            <Grid Width="16" Height="14" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <Path Data="M 1,4 L 4,4 L 8,0.5 L 8,13.5 L 4,10 L 1,10 Z" Fill="White"/>
+                                <Path x:Name="VolumeWavesIcon"
+                                      Data="M 10,4.5 C 11.5,5.8 11.5,8.2 10,9.5 M 12,2.5 C 14.5,5 14.5,9 12,11.5"
+                                      Stroke="#FF7CE0FF" StrokeThickness="1.5" StrokeLineCap="Round"/>
+                                <!-- Red Mute X (Shown when muted) -->
+                                <Path x:Name="MuteCrossIcon"
+                                      IsVisible="False"
+                                      Data="M 10,4.5 L 14.5,9.5 M 14.5,4.5 L 10,9.5"
+                                      Stroke="#FFFF5555" StrokeThickness="1.8" StrokeLineCap="Round"/>
+                            </Grid>
+                        </Button>
+
+                        <Slider x:Name="VolumeSlider"
+                                Classes="aero-volume"
+                                Width="90"
+                                Minimum="0"
+                                Maximum="100"
+                                Value="80"
+                                VerticalAlignment="Center"/>
+                    </StackPanel>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Border>
+    </Window>
+
+        
