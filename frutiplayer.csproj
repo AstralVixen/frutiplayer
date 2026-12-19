@@ -6,9 +6,13 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Assets/icon.ico</ApplicationIcon>
     <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    
     <PackageId>frutiplayer</PackageId>
-    <Version>1.0.0</Version>
+    <ApplicationId>io.github.astralvixen.frutiplayer</ApplicationId>
+    <Product>FrutiPlayer</Product>
+    <Version>1.1.0</Version>
     <Description>Cross-platform lossless audio player</Description>
+    <PackageTags>Audio;Player</PackageTags>
   </PropertyGroup>
 
   <ItemGroup>

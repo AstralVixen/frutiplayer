@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "isRoot": true,
+  "tools": {
+    "dotnetpackaging.tool": {
+      "version": "11.0.12",
+      "commands": [
+        "dotnetpackager"
+      ],
+      "rollForward": false
+    }
+  }
+}

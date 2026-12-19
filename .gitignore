@@ -2,6 +2,8 @@
 bin/
 obj/
 dist/
+artifacts/
+
 
 # macOS & IDE clutter
 .DS_Store

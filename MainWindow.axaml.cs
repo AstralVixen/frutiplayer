@@ -47,6 +47,12 @@ public partial class MainWindow : Window
     private bool _isMuted = false;
     private readonly List<Border> _visualizerBars = new();
     private readonly float[] _fftBuffer = new float[256];
+    private string _downloadFolder = "";
+    private readonly string _settingsFilePath = Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+        "FrutiPlayer",
+        "download_path.txt");
+
 
     public MainWindow()
     {
@@ -87,6 +93,10 @@ public partial class MainWindow : Window
         SelectFolderButton.Click += SelectFolderButton_Click;
         ScanAllMusicButton.Click += ScanAllMusicButton_Click;
         DownloadUrlButton.Click += DownloadUrlButton_Click;
+        ChooseDownloadFolderMenuItem.Click += ChooseDownloadFolderMenuItem_Click;
+        ResetDownloadFolderMenuItem.Click += ResetDownloadFolderMenuItem_Click;
+        LoadDownloadFolderSetting();
+
         PlayPauseButton.Click += PlayPauseButton_Click;
         PrevButton.Click += PrevButton_Click;
         NextButton.Click += NextButton_Click;
@@ -123,7 +133,7 @@ public partial class MainWindow : Window
         string defaultMusicFolder = Environment.GetFolderPath(Environment.SpecialFolder.MyMusic);
         if (Directory.Exists(defaultMusicFolder))
         {
-            LoadAudioFromDirectory(defaultMusicFolder, recursive: true);
+            LoadAudioFromDirectory(_downloadFolder, recursive: true);
         }
     }
 
@@ -382,6 +392,28 @@ public partial class MainWindow : Window
         }
     }
 
+    public void OpenAndPlayFile(string filePath)
+    {
+        if (!File.Exists(filePath)) return;
+
+        string? folder = Path.GetDirectoryName(filePath);
+        if (!string.IsNullOrEmpty(folder))
+        {
+            LoadAudioFromDirectory(folder, recursive: false);
+        }
+
+        var match = _playlist.FirstOrDefault(t => string.Equals(t.FilePath, filePath, StringComparison.OrdinalIgnoreCase));
+        if (match != null)
+        {
+            PlaylistBox.SelectedItem = match;
+        }
+        else
+        {
+            PlayTrack(filePath);
+        }
+    }
+
+
     private void LoadMetadataAndCover(string filePath)
     {
         string fileName = Path.GetFileNameWithoutExtension(filePath);
@@ -585,7 +617,10 @@ public partial class MainWindow : Window
         try
         {
             // Auto-download yt-dlp and ffmpeg into a local 'tools' folder if missing
-            string toolsDir = Path.Combine(AppContext.BaseDirectory, "tools");
+            string toolsDir = Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                "FrutiPlayer",
+                "tools");
             Directory.CreateDirectory(toolsDir);
 
             bool isWindows = RuntimeInformation.IsOSPlatform(OSPlatform.Windows);
@@ -594,7 +629,7 @@ public partial class MainWindow : Window
 
             if (!File.Exists(ytDlpPath))
             {
-                DownloadUrlButton.Content = "...";
+                DownloadUrlButton.Content = "⏳";
                 SongNameText.Text = "First-time setup: Downloading yt-dlp...";
 
                 string baseUrl = "https://github.com";
@@ -622,16 +657,25 @@ public partial class MainWindow : Window
 
             if (!File.Exists(ffmpegPath))
             {
-                DownloadUrlButton.Content = "...";
+                DownloadUrlButton.Content = "⏳";
                 SongNameText.Text = "First-time setup: Downloading FFmpeg...";
                 await FFmpegDownloader.GetLatestVersion(FFmpegVersion.Official, toolsDir);
+
+                // Make executable on Linux/macOS
+                if (!isWindows && File.Exists(ffmpegPath))
+                {
+                    File.SetUnixFileMode(ffmpegPath,
+                        UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute |
+                        UnixFileMode.GroupRead | UnixFileMode.GroupExecute |
+                        UnixFileMode.OtherRead | UnixFileMode.OtherExecute);
+                }
             }
 
             // audio as MP3 with embedded cover art into the user's Music folder
             DownloadUrlButton.Content = "⏳";
             SongNameText.Text = "Downloading & converting audio...";
 
-            string musicDir = Environment.GetFolderPath(Environment.SpecialFolder.MyMusic);
+            string musicDir = _downloadFolder;
             Directory.CreateDirectory(musicDir);
             string outputTemplate = Path.Combine(musicDir, "%(title)s.%(ext)s");
 
@@ -676,4 +720,59 @@ public partial class MainWindow : Window
         }
     }
 
-}
+    private void LoadDownloadFolderSetting()
+    {
+        string defaultMusic = Environment.GetFolderPath(Environment.SpecialFolder.MyMusic);
+        if (string.IsNullOrWhiteSpace(defaultMusic))
+        {
+            defaultMusic = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Music");
+        }
+
+        if (File.Exists(_settingsFilePath))
+        {
+            string savedPath = File.ReadAllText(_settingsFilePath).Trim();
+            if (!string.IsNullOrWhiteSpace(savedPath) && Directory.Exists(savedPath))
+            {
+                _downloadFolder = savedPath;
+                ToolTip.SetTip(DownloadUrlButton, $"Download MP3 to:\n{_downloadFolder}\n(Right-click to change)");
+                return;
+            }
+        }
+
+        _downloadFolder = defaultMusic;
+        ToolTip.SetTip(DownloadUrlButton, $"Download MP3 to:\n{_downloadFolder}\n(Right-click to change)");
+    }
+
+    private async void ChooseDownloadFolderMenuItem_Click(object? sender, RoutedEventArgs e)
+    {
+        var folders = await StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions
+        {
+            Title = "Select Download Folder for YouTube Audio",
+            AllowMultiple = false
+        });
+
+        if (folders.Count > 0)
+        {
+            string? selectedPath = folders[0].TryGetLocalPath();
+            if (!string.IsNullOrEmpty(selectedPath))
+            {
+                _downloadFolder = selectedPath;
+                Directory.CreateDirectory(Path.GetDirectoryName(_settingsFilePath)!);
+                File.WriteAllText(_settingsFilePath, _downloadFolder);
+                ToolTip.SetTip(DownloadUrlButton, $"Download MP3 to:\n{_downloadFolder}\n(Right-click to change)");
+                SongNameText.Text = $"Download folder set to: {Path.GetFileName(_downloadFolder)}";
+            }
+        }
+    }
+
+    private void ResetDownloadFolderMenuItem_Click(object? sender, RoutedEventArgs e)
+    {
+        if (File.Exists(_settingsFilePath))
+        {
+            File.Delete(_settingsFilePath);
+        }
+        LoadDownloadFolderSetting();
+        SongNameText.Text = "Download folder reset to Music";
+    }
+
+}   

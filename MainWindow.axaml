@@ -2,7 +2,7 @@
             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
             x:Class="frutiplayer.MainWindow"
             Title="FrutiPlayer"
-            Icon="/Assets/icon.ico"
+            Icon="/Assets/icon.png"
             Width="920" Height="560"
             MinWidth="750" MinHeight="450"
             TransparencyLevelHint="AcrylicBlur"
@@ -264,6 +264,54 @@
                 </Setter>
                 <Setter Property="Foreground" Value="White"/>
             </Style>
+
+        <Style Selector="ContextMenu">
+            <Setter Property="Background">
+                <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                    <GradientStop Offset="0.0" Color="#EE123856"/>
+                    <GradientStop Offset="0.5" Color="#EE0A263D"/>
+                    <GradientStop Offset="1.0" Color="#EE154E6E"/>
+                </LinearGradientBrush>
+            </Setter>
+            <Setter Property="BorderBrush" Value="#CCFFFFFF"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="4"/>
+        </Style>
+
+        <Style Selector="MenuItem">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Padding" Value="10,6"/>
+            <Setter Property="CornerRadius" Value="5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <Style Selector="MenuItem:pointerover /template/ Border#PART_LayoutRoot">
+            <Setter Property="Background">
+                <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                    <GradientStop Offset="0.0" Color="#CC7CE0FF"/>
+                    <GradientStop Offset="0.48" Color="#CC1E88E5"/>
+                    <GradientStop Offset="0.52" Color="#CC0D63C9"/>
+                    <GradientStop Offset="1.0" Color="#CC38B6FF"/>
+                </LinearGradientBrush>
+            </Setter>
+        </Style>
+
+        <Style Selector="MenuItem:pointerover">
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+
+
+            <Style Selector="ToolTip">
+            <Setter Property="Background" Value="#EE081928"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#997CE0FF"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="FontSize" Value="11"/>
+        </Style>
+
         </Window.Styles>
 
         <Border CornerRadius="12"
@@ -324,13 +372,21 @@
                                      BorderBrush="#66FFFFFF"
                                      CornerRadius="6,0,0,6"
                                      Padding="8,5"/>
+                                     
                             <Button x:Name="DownloadUrlButton"
-                                    Grid.Column="1"
-                                    Classes="aero-glass-btn"
-                                    Content="⬇"
-                                    ToolTip.Tip="Download MP3 with Cover Art"
-                                    CornerRadius="0,6,6,0"
-                                    Padding="10,5"/>
+                                Grid.Column="1"
+                                Classes="aero-glass-btn"
+                                Content="⬇"
+                                CornerRadius="0,6,6,0"
+                                Padding="10,5">
+                                <Button.ContextMenu>
+                                    <ContextMenu>
+                                        <MenuItem x:Name="ChooseDownloadFolderMenuItem" Header="Change Download Folder..."/>
+                                        <MenuItem x:Name="ResetDownloadFolderMenuItem" Header="Reset to Default Music Folder"/>
+                                    </ContextMenu>
+                                </Button.ContextMenu>
+                            </Button>
+
                         </Grid>
 
                             <ListBox x:Name="PlaylistBox"
@@ -491,7 +547,6 @@
                                 <Path x:Name="VolumeWavesIcon"
                                       Data="M 10,4.5 C 11.5,5.8 11.5,8.2 10,9.5 M 12,2.5 C 14.5,5 14.5,9 12,11.5"
                                       Stroke="#FF7CE0FF" StrokeThickness="1.5" StrokeLineCap="Round"/>
-                                <!-- Red Mute X (Shown when muted) -->
                                 <Path x:Name="MuteCrossIcon"
                                       IsVisible="False"
                                       Data="M 10,4.5 L 14.5,9.5 M 14.5,4.5 L 10,9.5"
